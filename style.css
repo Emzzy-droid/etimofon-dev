@@ -45,3 +45,18 @@ button{font:inherit}
 .project-screenshot img{display:block;width:100%;height:calc(100% - 18px);object-fit:cover;object-position:top center;border-radius:14px 14px 4px 4px;background:#fff}
 .project-screenshot figcaption{height:18px;display:flex;align-items:center;justify-content:center;color:#dce4dc;font:6px var(--mono);letter-spacing:.09em;white-space:nowrap}
 @media(max-width:680px){.screenshot-visual{min-height:370px}.project-screenshot{height:330px;width:149px}}
+
+/* Portfolio upgrades */
+a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,72%) var(--my,28%),rgba(198,243,107,.13),transparent 65%)}
+.hero-layout,.hero-footer{z-index:1}
+.portrait-card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.hero-proof{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
+.hero-proof div{display:flex;flex-direction:column}.hero-proof strong{font-size:34px;line-height:1;letter-spacing:-.06em;color:#fff}.hero-proof span{font:9px var(--mono);letter-spacing:.08em;color:#8e978f;margin-top:9px}
+.project-screenshot img{transition:object-position 5s ease-in-out}.project-screenshot:hover img{object-position:bottom center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;align-content:flex-start}
+.chip{font:10px var(--mono);min-height:32px;padding:6px 10px;border:1px solid #b9c4b3;background:transparent;color:#3d4f35;cursor:pointer;transition:background .15s,color .15s}
+.chip:hover{border-color:var(--green)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--acid)}
+.case-study{transition:opacity .25s}.case-study.is-dim{opacity:.35}.tech-list span.hit{background:var(--acid);border-color:var(--acid);color:#171b13}
+.stack-status{font:11px/1.7 var(--mono);color:var(--green);min-height:20px;margin:18px 0 0}.stack-status a{text-decoration:underline}
+@media(max-width:680px){.hero-proof{gap:18px 26px;margin-top:38px}.stack-grid p,.chips{min-height:unset}}
