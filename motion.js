@@ -32,15 +32,38 @@
   function setup() {
     var triggers = new Map();          // trigger element -> [elements to reveal]
 
+    function reveal(trigger) {
+      var els = triggers.get(trigger);
+      if (!els) return;
+      triggers.delete(trigger);
+      io.unobserve(trigger);
+      els.forEach(function (el) { el.classList.add('m-in'); });
+    }
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        (triggers.get(entry.target) || []).forEach(function (el) {
-          el.classList.add('m-in');
-        });
+        if (entry.isIntersecting) reveal(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    /* Backup check: reveals anything already on screen, so nothing can
+       stay hidden even if the observer misses it */
+    function sweep() {
+      var h = window.innerHeight || document.documentElement.clientHeight;
+      Array.from(triggers.keys()).forEach(function (trigger) {
+        var r = trigger.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < h * 0.94) reveal(trigger);
+      });
+    }
+    var sweeping = false;
+    function queueSweep() {
+      if (sweeping) return;
+      sweeping = true;
+      requestAnimationFrame(function () { sweeping = false; sweep(); });
+    }
+    window.addEventListener('scroll', queueSweep, { passive: true });
+    window.addEventListener('resize', queueSweep);
+    window.addEventListener('load', queueSweep);
 
     /* Put one element into the system */
     function prep(el, kind, delay) {
@@ -52,7 +75,9 @@
       // Remove the motion classes when finished so they never fight
       // with your own hover effects or transforms in style.css
       el.addEventListener('animationend', function (e) {
-        if (e.target === el) clean(el);
+        var isOwn = e.target === el;
+        var isMediaImg = el.classList.contains('m-media') && e.target.tagName === 'IMG';
+        if (isOwn || isMediaImg) clean(el);
       });
       setTimeout(function () {
         if (el.classList.contains('m-in')) clean(el);
@@ -130,6 +155,7 @@
 
     countUp();
     progressBar();
+    queueSweep();
   }
 
   /* Remove all motion classes from an element */
