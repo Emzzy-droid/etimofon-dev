@@ -26,7 +26,9 @@
 /* Split headline words keep the colour they had before (white stays white,
    the green "and business." stays green) instead of turning every word green */
 .mw,
-.mw-i {
+.mw-i,
+.hero h1 .mw,
+.hero h1 .mw-i {
   color: inherit;
 }
 
