@@ -23,6 +23,13 @@
   pointer-events: none;
 }
 
+/* Split headline words keep the colour they had before (white stays white,
+   the green "and business." stays green) instead of turning every word green */
+.mw,
+.mw-i {
+  color: inherit;
+}
+
 /* Everything below is skipped for people who prefer reduced motion */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -56,22 +63,18 @@
     to   { clip-path: inset(0 0 0 0); }
   }
 
-  /* ---------- 3. Headline: words rise out of a mask ---------- */
-  .mw {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    padding-bottom: 0.14em;   /* keeps letters like g, p, y from being cut */
-    margin-bottom: -0.14em;
-  }
+  /* ---------- 3. Headline: words fade and rise, one by one ----------
+     No clipping box, so no letter can ever be cut off. */
+  .mw,
   .mw-i {
     display: inline-block;
-    transform: translateY(110%);
+  }
+  .mw-i {
     animation: m-word 0.9s var(--m-ease) both;
     animation-delay: calc(var(--i, 0) * 70ms + 150ms);
   }
   @keyframes m-word {
-    from { transform: translateY(110%); }
-    to   { transform: translateY(0); }
+    from { opacity: 0; transform: translateY(0.5em); }
+    to   { opacity: 1; transform: none; }
   }
 }
