@@ -181,10 +181,12 @@
               frag.appendChild(document.createTextNode(' '));
               return;
             }
-            var outer = document.createElement('span');
+            // Neutral element names (not <span>) so style.css rules such as
+            // "h1 span { color: green }" do not recolour every word
+            var outer = document.createElement('mw-word');
             outer.className = 'mw';
             outer.setAttribute('aria-hidden', 'true');
-            var inner = document.createElement('span');
+            var inner = document.createElement('mw-char');
             inner.className = 'mw-i';
             inner.style.setProperty('--i', index++);
             inner.textContent = part;
