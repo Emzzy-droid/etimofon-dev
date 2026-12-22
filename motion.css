@@ -5,7 +5,7 @@
    Change the colour of the scroll-progress bar here:
    ========================================================== */
 :root {
-  --motion-accent: #6ea8fe;
+  --motion-accent: #c6f36b;
   --m-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
